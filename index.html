@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pre-Procreation Reality Check</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-gray-900 text-white min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-xl mx-auto p-8 rounded-xl shadow-2xl bg-gray-800 flex flex-col items-center">
+      <h1 class="text-3xl md:text-5xl font-extrabold mb-6 text-center">
+        Think you can afford creating a life?<br>
+        <span class="text-pink-500">Let’s test that.</span>
+      </h1>
+      <button id="startBtn" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg transition duration-200 mb-4">
+        Start the Experiment
+      </button>
+      <p class="text-gray-300 text-lg text-center mt-2">
+        Warning: contains math, misery, and dice.
+      </p>
+      <div id="modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 rounded-xl p-8 shadow-2xl text-center max-w-md w-full">
+          <h2 id="stepTitle" class="text-2xl font-bold mb-4 text-pink-400">Welcome to the Reality Check!</h2>
+          <div id="questionnaire">
+            <!-- Questionnaire will be injected here -->
+          </div>
+          <div id="oneLiner" class="text-pink-300 font-semibold mt-4 mb-4"></div>
+          <div id="totalCost" class="text-green-400 text-xl font-bold mb-4"></div>
+          <button id="closeModal" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-full">Close</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Questionnaire data
+      const data = {
+        steps: [
+          {
+            id: "housing",
+            question: "Where will your spawn live?",
+            options: [
+              { label: "Grey Flat", cost: 300000, line: "Nice. Hope they love peeling paint and broken lifts." },
+              { label: "Suburban Semi", cost: 700000, line: "Mortgage until arthritis sets in." },
+              { label: "Luxury Mansion", cost: 4000000, line: "Rich kid. Therapy still not included." }
+            ]
+          },
+          {
+            id: "utilities",
+            question: "Want lights and water for the next 18 years?",
+            options: [
+              { label: "Bare Minimum", cost: 6000 * 18, line: "Candles are romantic until the fire." },
+              { label: "Comfort", cost: 10000 * 18, line: "Enjoy your electric bill, future slave." },
+              { label: "Smart Home", cost: 15000 * 18, line: "AI fridge raises your kid better than you." }
+            ]
+          },
+          {
+            id: "food",
+            question: "How much grub does the parasite get?",
+            options: [
+              { label: "Primark Diet", cost: 200 * 216, line: "Beans and bread. Growth stunted." },
+              { label: "Zara Diet", cost: 600 * 216, line: "Organic kale. Still constipated." },
+              { label: "Gucci Gourmet", cost: 1200 * 216, line: "Avocado toast kid. Will hate you anyway." }
+            ]
+          },
+          {
+            id: "clothing",
+            question: "What’s the wardrobe plan?",
+            options: [
+              { label: "Primark Basics", cost: 2400 * 18, line: "New shoes every time toes poke out." },
+              { label: "Zara Vibes", cost: 7200 * 18, line: "Middle class costume. Still bullied." },
+              { label: "Gucci Baby", cost: 15000 * 18, line: "Designer trainers trashed in weeks." }
+            ]
+          },
+          {
+            id: "education",
+            question: "Schooling the brat?",
+            options: [
+              { label: "Public School", cost: 20000, line: "Graduates in TikTok." },
+              { label: "Private School", cost: 250000, line: "Learn Latin. Still unemployed." },
+              { label: "Ivy League", cost: 1000000, line: "Debt + cocaine. Perfect mix." }
+            ]
+          },
+          {
+            id: "healthcare",
+            question: "Medicine for meatbags?",
+            options: [
+              { label: "Basic NHS", cost: 500 * 18, line: "Waitlists longer than childhood." },
+              { label: "Insurance", cost: 3000 * 18, line: "Hope the insurer likes loopholes." },
+              { label: "Luxury Healthcare", cost: 10000 * 18, line: "Doctors smile, bills don’t." }
+            ]
+          },
+          {
+            id: "entertainment",
+            question: "How much fun should they pretend to have?",
+            options: [
+              { label: "Cheap Toys", cost: 1000 * 18, line: "Breaks in 10 minutes." },
+              { label: "Console + Disney", cost: 5000 * 18, line: "Screens babysit better than you." },
+              { label: "Theme Parks + Luxury Gadgets", cost: 20000 * 18, line: "Memories fade. Bills don’t." }
+            ]
+          },
+          {
+            id: "carehome",
+            question: "Who pays when YOU rot?",
+            options: [
+              { label: "Council Home", cost: 150000, line: "Shared TV. Smells like cabbage." },
+              { label: "Private Care", cost: 400000, line: "Strangers wipe your ass. Classy." },
+              { label: "Luxury Retirement", cost: 1000000, line: "Champagne and bingo. Still alone." }
+            ]
+          },
+          {
+            id: "funeral",
+            question: "The final expense?",
+            options: [
+              { label: "Cheap Box", cost: 5000, line: "Worms don’t care about mahogany." },
+              { label: "Average Funeral", cost: 15000, line: "Flowers die faster than you did." },
+              { label: "Luxury Funeral", cost: 50000, line: "Silk-lined coffin. Still dirt." }
+            ]
+          }
+        ],
+        finalVerdicts: [
+          "Congrats. You bought a lifetime subscription to misery.",
+          "Millions later, zipped in a bag.",
+          "Still think raw dogging was worth it?"
+        ]
+      };
+
+      const diceEvents = [
+        { name: "Severe Disability", probability: 0.03, multiplier: 3, line: "Jackpot! Lifelong wheelchair bills." },
+        { name: "Chronic Illness", probability: 0.12, multiplier: 1.6, line: "Asthma pumps aren’t cheap." },
+        { name: "Addiction", probability: 0.10, addOn: 250000, line: "Congratulations, they found cocaine." },
+        { name: "Mental Health Crisis", probability: 0.08, addOn: 100000, line: "Your child hates you and pays a therapist to say it." },
+        { name: "Early Death", probability: 0.015, addOn: 30000, line: "All that money, gone in a casket." }
+      ];
+
+      let currentStep = 0;
+      let totalCost = 0;
+      let breakdown = [];
+      let diceResult = null;
+
+      function showStep(stepIdx) {
+        currentStep = stepIdx;
+        // After education, show dice roll
+        if (stepIdx === 5) {
+          showDiceRoll();
+          return;
+        }
+        const step = data.steps[stepIdx];
+        document.getElementById('stepTitle').textContent = `Step ${stepIdx + 1}: ${step.question}`;
+        const qDiv = document.getElementById('questionnaire');
+        qDiv.innerHTML = '';
+        document.getElementById('oneLiner').textContent = '';
+        document.getElementById('totalCost').textContent = '';
+        step.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'bg-gray-700 hover:bg-pink-500 text-white font-bold py-2 px-4 rounded-full m-2 w-full transition duration-200';
+          btn.textContent = `${opt.label} (£${opt.cost.toLocaleString()})`;
+          btn.onclick = () => {
+            totalCost += opt.cost;
+            breakdown.push({ step: step.question, choice: opt.label, cost: opt.cost, line: opt.line });
+            document.getElementById('oneLiner').textContent = opt.line;
+            setTimeout(() => {
+              if (stepIdx + 1 < data.steps.length) {
+                showStep(stepIdx + 1);
+              } else {
+                showResults();
+              }
+            }, 1200);
+          };
+          qDiv.appendChild(btn);
+        });
+      }
+
+      function showDiceRoll() {
+        document.getElementById('stepTitle').textContent = '🎲 Dice Roll: Fate Decides';
+        const qDiv = document.getElementById('questionnaire');
+        qDiv.innerHTML = '<div class="flex flex-col items-center justify-center"><div id="diceAnim" class="w-20 h-20 bg-pink-500 rounded-full flex items-center justify-center text-4xl font-extrabold animate-bounce mb-4">🎲</div><button id="rollBtn" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-6 rounded-full">Roll the Dice</button></div>';
+        document.getElementById('oneLiner').textContent = '';
+        document.getElementById('totalCost').textContent = '';
+        document.getElementById('rollBtn').onclick = () => {
+          let event = null;
+          let rand = Math.random();
+          let acc = 0;
+          for (let i = 0; i < diceEvents.length; i++) {
+            acc += diceEvents[i].probability;
+            if (rand < acc) {
+              event = diceEvents[i];
+              break;
+            }
+          }
+          if (event) {
+            diceResult = event;
+            setTimeout(() => {
+              applyDiceEvent(event);
+            }, 800);
+            document.getElementById('diceAnim').classList.remove('animate-bounce');
+            document.getElementById('diceAnim').textContent = event.name;
+          } else {
+            diceResult = null;
+            setTimeout(() => {
+              showStep(currentStep + 1);
+            }, 800);
+            document.getElementById('diceAnim').classList.remove('animate-bounce');
+            document.getElementById('diceAnim').textContent = 'Safe!';
+          }
+        };
+      }
+
+      function applyDiceEvent(event) {
+        let diceLine = event.line;
+        if (event.multiplier) {
+          totalCost = Math.round(totalCost * event.multiplier);
+        }
+        if (event.addOn) {
+          totalCost += event.addOn;
+        }
+        breakdown.push({ step: 'Dice Roll', choice: event.name, cost: event.multiplier ? '×' + event.multiplier : ('+' + event.addOn), line: diceLine });
+        document.getElementById('oneLiner').textContent = diceLine;
+        setTimeout(() => {
+          showStep(currentStep + 1);
+        }, 1200);
+      }
+
+      function showResults() {
+        document.getElementById('stepTitle').textContent = 'Final Results';
+        const qDiv = document.getElementById('questionnaire');
+        let animatedTotal = 0;
+        qDiv.innerHTML = '<div id="animatedTotal" class="mb-4 text-4xl font-extrabold text-green-400">Your child cost: £0</div>';
+        let breakdownHtml = '<ul class="text-left text-sm text-gray-200 mb-4">';
+        breakdown.forEach(b => {
+          breakdownHtml += `<li class="mb-2"><span class="font-bold">${b.choice}</span> — £${typeof b.cost === 'number' ? b.cost.toLocaleString() : b.cost}<br><span class="text-pink-300">${b.line}</span></li>`;
+        });
+        breakdownHtml += '</ul>';
+        qDiv.innerHTML += breakdownHtml;
+        document.getElementById('oneLiner').textContent = data.finalVerdicts[Math.floor(Math.random() * data.finalVerdicts.length)];
+        document.getElementById('totalCost').textContent = '';
+        // Animate total cost
+        let interval = setInterval(() => {
+          if (animatedTotal < totalCost) {
+            animatedTotal += Math.ceil((totalCost - animatedTotal) / 20);
+            document.getElementById('animatedTotal').textContent = 'Your child cost: £' + animatedTotal.toLocaleString();
+          } else {
+            document.getElementById('animatedTotal').textContent = 'Your child cost: £' + totalCost.toLocaleString();
+            clearInterval(interval);
+          }
+        }, 40);
+      }
+
+      const startBtn = document.getElementById('startBtn');
+      const modal = document.getElementById('modal');
+      const closeModal = document.getElementById('closeModal');
+      startBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        currentStep = 0;
+        totalCost = 0;
+        breakdown = [];
+        showStep(0);
+      });
+      closeModal.addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+    </script>
+  </body>
+</html>

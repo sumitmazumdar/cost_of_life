@@ -1,0 +1,97 @@
+{
+  "steps": [
+    {
+      "id": "housing",
+      "question": "Where will your spawn live?",
+      "options": [
+        { "label": "Grey Flat", "cost": 300000, "line": "Nice. Hope they love peeling paint and broken lifts." },
+        { "label": "Suburban Semi", "cost": 700000, "line": "Mortgage until arthritis sets in." },
+        { "label": "Luxury Mansion", "cost": 4000000, "line": "Rich kid. Therapy still not included." }
+      ]
+    },
+    {
+      "id": "utilities",
+      "question": "Want lights and water for the next 18 years?",
+      "options": [
+        { "label": "Bare Minimum", "cost": 6000, "years": 18, "line": "Candles are romantic until the fire." },
+        { "label": "Comfort", "cost": 10000, "years": 18, "line": "Enjoy your electric bill, future slave." },
+        { "label": "Smart Home", "cost": 15000, "years": 18, "line": "AI fridge raises your kid better than you." }
+      ]
+    },
+    {
+      "id": "food",
+      "question": "How much grub does the parasite get?",
+      "options": [
+        { "label": "Primark Diet", "cost": 200, "months": 216, "line": "Beans and bread. Growth stunted." },
+        { "label": "Zara Diet", "cost": 600, "months": 216, "line": "Organic kale. Still constipated." },
+        { "label": "Gucci Gourmet", "cost": 1200, "months": 216, "line": "Avocado toast kid. Will hate you anyway." }
+      ]
+    },
+    {
+      "id": "clothing",
+      "question": "What’s the wardrobe plan?",
+      "options": [
+        { "label": "Primark Basics", "cost": 2400, "years": 18, "line": "New shoes every time toes poke out." },
+        { "label": "Zara Vibes", "cost": 7200, "years": 18, "line": "Middle class costume. Still bullied." },
+        { "label": "Gucci Baby", "cost": 15000, "years": 18, "line": "Designer trainers trashed in weeks." }
+      ]
+    },
+    {
+      "id": "education",
+      "question": "Schooling the brat?",
+      "options": [
+        { "label": "Public School", "cost": 20000, "line": "Graduates in TikTok." },
+        { "label": "Private School", "cost": 250000, "line": "Learn Latin. Still unemployed." },
+        { "label": "Ivy League", "cost": 1000000, "line": "Debt + cocaine. Perfect mix." }
+      ]
+    },
+    {
+      "id": "healthcare",
+      "question": "Medicine for meatbags?",
+      "options": [
+        { "label": "Basic NHS", "cost": 500, "years": 18, "line": "Waitlists longer than childhood." },
+        { "label": "Insurance", "cost": 3000, "years": 18, "line": "Hope the insurer likes loopholes." },
+        { "label": "Luxury Healthcare", "cost": 10000, "years": 18, "line": "Doctors smile, bills don’t." }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "question": "How much fun should they pretend to have?",
+      "options": [
+        { "label": "Cheap Toys", "cost": 1000, "years": 18, "line": "Breaks in 10 minutes." },
+        { "label": "Console + Disney", "cost": 5000, "years": 18, "line": "Screens babysit better than you." },
+        { "label": "Theme Parks + Luxury Gadgets", "cost": 20000, "years": 18, "line": "Memories fade. Bills don’t." }
+      ]
+    },
+    {
+      "id": "carehome",
+      "question": "Who pays when YOU rot?",
+      "options": [
+        { "label": "Council Home", "cost": 150000, "line": "Shared TV. Smells like cabbage." },
+        { "label": "Private Care", "cost": 400000, "line": "Strangers wipe your ass. Classy." },
+        { "label": "Luxury Retirement", "cost": 1000000, "line": "Champagne and bingo. Still alone." }
+      ]
+    },
+    {
+      "id": "funeral",
+      "question": "The final expense?",
+      "options": [
+        { "label": "Cheap Box", "cost": 5000, "line": "Worms don’t care about mahogany." },
+        { "label": "Average Funeral", "cost": 15000, "line": "Flowers die faster than you did." },
+        { "label": "Luxury Funeral", "cost": 50000, "line": "Silk-lined coffin. Still dirt." }
+      ]
+    }
+  ],
+  "diceEvents": [
+    { "label": "Severe Disability", "chance": 0.03, "costMultiplier": 3, "line": "Jackpot! Lifelong wheelchair bills." },
+    { "label": "Chronic Illness", "chance": 0.12, "costMultiplier": 1.6, "line": "Asthma pumps aren’t cheap." },
+    { "label": "Addiction", "chance": 0.10, "costAdd": 250000, "line": "Congratulations, they found cocaine." },
+    { "label": "Mental Health Crisis", "chance": 0.08, "costAdd": 100000, "line": "Your child hates you and pays a therapist to say it." },
+    { "label": "Early Death", "chance": 0.015, "costReduceFuture": true, "costAdd": 30000, "line": "All that money, gone in a casket." }
+  ],
+  "finalVerdicts": [
+    "Congrats. You bought a lifetime subscription to misery.",
+    "Millions later, zipped in a bag.",
+    "Still think raw dogging was worth it?"
+  ]
+}
